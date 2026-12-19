@@ -14,9 +14,11 @@ Unofficial **Android 9 to Android 11** firmware upgrade for the **X88 Pro 10 And
 <details>
 <summary><strong>Check your motherboard · reference photo</strong></summary>
 
-Look for the white lettering beside the wireless module. This close-up shows the D4 board family. The final revision digit is unclear in the photo. Confirm **V1.1**, SP6330 and DA4128 on your own board before proceeding.
+Look for the white lettering beside the wireless module. Confirm **V1.1**, **SP6330** and **DA4128** on your own hardware before flashing.
 
-![White X88 PRO-B-RK3318-D4-V1 marking on the blue board, dated 2020-05-09](docs/board-marking.jpg)
+This AI-edited photo shows where to look. The final `.1` was reconstructed because of glare, and the serial sticker is covered.
+
+<img src="docs/board-marking.png" width="600" alt="Full X88 Pro 10 motherboard with the revision marking above the printed date, to the right of the wireless module">
 
 </details>
 
