@@ -1,20 +1,22 @@
-![X88 Community · Android 11 for the X88 Pro 10, D4 V1.1, SP6330, 4 GB / 128 GB](docs/banner.svg)
+![X88 Pro 10 TV Box Android 11 firmware, D4 V1.1, SP6330, 4 GB / 128 GB](docs/banner.svg)
 
-# X88 Pro 10 · Android 11
+# X88 Pro 10 TV Box | Android 11 Firmware
 
-A community upgrade for **Android 9** boxes with the **X88 PRO-B-RK3318-D4 V1.1** board, **SP6330** wireless and **DA4128** storage. Check the board itself. Several different boxes share the same case.
+Unofficial **Android 9 to Android 11** firmware upgrade for the **X88 Pro 10 Android TV box** (X88Pro10, X88 PRO10) with the **Rockchip RK3318** chipset. Based on the SP6330 Android 11 stock ROM **1.0.3** from 24 June 2021.
+
+**Supported hardware** · X88 PRO-B-RK3318-D4 V1.1 · SP6330 Wi-Fi · 4 GB RAM · 128 GB DA4128 eMMC. Check the printed board revision. Other X88 variants can share the same case.
 
 [**Download 0.2 preview**](https://github.com/beBoss/X88-Pro-10-Android-11/releases/tag/v0.2.0-preview) · [Installation & recovery](GUIDE.md) · [Test results](TESTING.md) · [Build from source](BUILD.md)
 
 > [!WARNING]
 > **Installing erases apps, accounts and settings.** The assembled images have passed simulated writes only. Real boot and recovery remain unverified. Use a spare matching box with an independent backup. Already running Android 11? Skip this installer.
 
-## Choose your media
+## Firmware downloads
 
 | Route | What you need |
 | --- | --- |
-| **microSD** · recommended | The microSD image and one blank card |
-| **USB stick** · experimental | The USB image on a stick and the starter image on a separate small microSD. Direct USB boot depends on the bootloader. |
+| **microSD** · recommended | [Download the microSD card image](https://github.com/beBoss/X88-Pro-10-Android-11/releases/download/v0.2.0-preview/X88-Android11-microSD-0.2.img.xz) · 773 MiB |
+| **USB stick** · experimental | [USB flash drive image](https://github.com/beBoss/X88-Pro-10-Android-11/releases/download/v0.2.0-preview/X88-Android11-USB-0.2.img.xz) · 773 MiB and [starter microSD](https://github.com/beBoss/X88-Pro-10-Android-11/releases/download/v0.2.0-preview/X88-USB-Starter-microSD-0.2.img.xz) · 72 MiB. Direct USB boot is unverified. |
 
 Allow **256 GB** on the main drive for the full backup. The starter card only needs 256 MB. [Verify your download](SHA256SUMS) before flashing.
 
@@ -24,10 +26,14 @@ Allow **256 GB** on the main drive for the full backup. The starter card only ne
 2. With the box off, insert the media and connect a USB keyboard, HDMI and normal power. Leave PC USB disconnected.
 3. Type **CHECK**. If it passes, read the [backup and recovery steps](GUIDE.md#write-and-test) before going further.
 
+## Stuck on the X88 Pro 10 logo or LOAD?
+
+On the reference box, Android 11 froze at the boot logo when the Rockchip display driver read old Android 9 system data as HDMI settings. This installer moves the box’s original **baseparameter** data during migration. Other boot loops or black screens can have different causes. [Display diagnosis and test results](TESTING.md#why-display-handling-is-separate)
+
 ## What changes
 
 - **Dusk Community** adds a remote-friendly home screen, favorites and app controls.
-- **Video** uses Rockchip decoder mode 2 and carries over the box’s own HDMI data. Select 50 Hz only on a compatible display.
+- **Video** uses Rockchip hardware video decoder mode 2 and carries over the box’s own HDMI data. Select 50 Hz only on a compatible display.
 - **Maintenance** includes ADB authentication, optional encrypted Ethernet access and a clock setup tool. No computer is preapproved.
 - **Cleanup** removes selected factory tests, installers and updaters. No Kodi installation, accounts or personal plugins are included.
 

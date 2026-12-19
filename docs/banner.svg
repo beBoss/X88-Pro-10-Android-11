@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286">
-<title>X88 Community — Android 11 for RK3318</title>
+<title>X88 Pro 10 TV Box | Android 11 Firmware</title>
 <defs>
 <linearGradient id="sky" x2="1" y2=".32"><stop stop-color="#121d39"/><stop offset=".48" stop-color="#353b74"/><stop offset=".8" stop-color="#bd7298"/><stop offset="1" stop-color="#ffa585"/></linearGradient>
 <radialGradient id="h"><stop stop-color="#ffd99d" stop-opacity=".55"/><stop offset="1" stop-color="#ffd99d" stop-opacity="0"/></radialGradient>
@@ -12,5 +12,5 @@
 <path fill="#121d39" d="M0 265L280 282 566 244 798 275 921 265 1068 228 1200 253V286H0Z"/>
 <g fill="#ffccaa"><path d="M54 67a18 18 0 0 1 36 0Z"/><path d="M54 72h36m-30 6h24" stroke="#ffccaa" stroke-width="3"/></g>
 <g font-family="Arial,Helvetica,sans-serif"><text x="110" y="72" font-size="19" letter-spacing="4" font-weight="bold" fill="#ffccaa">ANDROID 11  /  RK3318</text>
-<text x="50" y="159" font-size="75" font-weight="bold" letter-spacing="-3" fill="#fff">X88 Community</text>
-<text x="55" y="210" font-size="25" fill="#dce2ff">Pro 10   ·   D4 V1.1   ·   SP6330   ·   4 GB / 128 GB</text></g></g></svg>
+<text x="50" y="159" font-size="68" font-weight="bold" letter-spacing="-3" fill="#fff">X88 Pro 10 TV Box</text>
+<text x="55" y="210" font-size="25" fill="#dce2ff">Firmware preview   ·   D4 V1.1   ·   SP6330   ·   4 GB / 128 GB</text></g></g></svg>
