@@ -1,0 +1,12 @@
+service duskdelay /system/bin/sleep 8
+    user shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start duskdelay
+
+on property:init.svc.duskdelay=stopped && property:sys.boot_completed=1 && property:ro.adb.secure=1 && property:persist.sys.dusk_tls=1 && property:sys.usb.config=adb
+  setprop persist.adb.tls_server.enable 1
+

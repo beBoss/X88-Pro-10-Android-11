@@ -1,0 +1,17 @@
+*.img
+*.img.xz
+*.img.gz
+*.bin
+*.ext
+*.jks
+*.pem
+*.local
+*.idsig
+__pycache__/
+*.gz
+*.bak
+*.zip
+payload*
+!src/payload.py
+build/
+backups/

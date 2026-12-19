@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="286" viewBox="0 0 1200 286">
+<title>X88 Community — Android 11 for RK3318</title>
+<defs>
+<linearGradient id="sky" x2="1" y2=".32"><stop stop-color="#121d39"/><stop offset=".48" stop-color="#353b74"/><stop offset=".8" stop-color="#bd7298"/><stop offset="1" stop-color="#ffa585"/></linearGradient>
+<radialGradient id="h"><stop stop-color="#ffd99d" stop-opacity=".55"/><stop offset="1" stop-color="#ffd99d" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="1200" height="286" rx="20"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="1200" height="286" fill="url(#sky)"/>
+<circle cx="925" cy="141" r="244" fill="url(#h)"/><circle cx="925" cy="141" r="74" fill="#ffe0a8"/>
+<path fill="#85547d" d="M340 286L645 181 730 196 790 151 846 159 888 136 985 165 1052 132 1098 152 1200 98V286Z"/>
+<path fill="#4c416e" d="M300 286L655 206 790 166 857 200 918 187 993 212 1126 162 1200 184V286Z"/>
+<path fill="#282d55" d="M0 271L231 240 363 268 558 215 719 249 803 226 924 249 1133 197 1200 207V286H0Z"/>
+<path fill="#121d39" d="M0 265L280 282 566 244 798 275 921 265 1068 228 1200 253V286H0Z"/>
+<g fill="#ffccaa"><path d="M54 67a18 18 0 0 1 36 0Z"/><path d="M54 72h36m-30 6h24" stroke="#ffccaa" stroke-width="3"/></g>
+<g font-family="Arial,Helvetica,sans-serif"><text x="110" y="72" font-size="19" letter-spacing="4" font-weight="bold" fill="#ffccaa">ANDROID 11  /  RK3318</text>
+<text x="50" y="159" font-size="75" font-weight="bold" letter-spacing="-3" fill="#fff">X88 Community</text>
+<text x="55" y="210" font-size="25" fill="#dce2ff">Pro 10   ·   D4 V1.1   ·   SP6330   ·   4 GB / 128 GB</text></g></g></svg>

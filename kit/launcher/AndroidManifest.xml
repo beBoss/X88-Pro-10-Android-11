@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.dusk.community" android:versionCode="2" android:versionName="1.1">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <application android:directBootAware="true" android:defaultToDeviceProtectedStorage="true" android:label="Dusk Community" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" android:hardwareAccelerated="true">
+    <activity android:name=".Home" android:screenOrientation="landscape" android:launchMode="singleTask" android:exported="true" android:excludeFromRecents="true" android:configChanges="keyboardHidden|navigation|orientation|screenSize|keyboard">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.HOME"/>
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

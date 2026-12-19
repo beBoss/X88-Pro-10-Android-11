@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X88 Community · Installation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17213b;font:17px/1.6 system-ui,sans-serif}header{padding:42px 6vw;background:linear-gradient(120deg,#11203c,#4d426e);color:white}header small{letter-spacing:3px;color:#ffc39c}h1{margin:8px 0;font-size:clamp(30px,5vw,52px);line-height:1.2}main,header div{max-width:920px;margin:auto}main{padding:20px 12px}section,nav{padding:clamp(16px,3vw,36px);border:1px solid #dde2ee;background:white;border-radius:16px;margin-bottom:16px;overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button,a{font:inherit;color:#354dad;cursor:pointer}button{background:#eff1fa;border:none;border-radius:9px;padding:8px 14px}button[aria-pressed=true]{color:white;background:#383e80}h2{margin:0;font-size:24px;line-height:1.25}h3{margin:0}code,pre{font:14px/1.6 monospace;background:#edf0f6;padding:3px;white-space:pre-wrap;word-break:break-word}pre{padding:12px}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{text-align:left;padding:9px;border-bottom:1px solid #dde2ee;vertical-align:top;font-size:15px}label{display:block;margin:18px 0}input{width:18px;height:18px;accent-color:#374687}#s4{border:2px solid #db7556;background:#fff8f2}#result{width:100%;font-weight:600}body[data-path="11"] #s4,body[data-path="app"] .flash{display:none}@media print{nav,button{display:none}section{padding:0;border:none}h2{break-after:avoid}}
+</style><header><div><small>X88 COMMUNITY &nbsp; / &nbsp; PREVIEW 0.2</small><h1>Android 11 installation</h1>RK3318 · D4 V1.1 · SP6330 · 4 GB / 128 GB</div></header><main>
+<nav><a href="#intro">Quick start</a><a href="#full">Install and recover</a><a href="#test">Testing</a><a href="#build">Build</a></nav>
+<section id="intro">
+<p><strong>0.2 hardware preview</strong> for Android 9 boxes with <strong>X88 PRO-B-RK3318-D4 V1.1 · SP6330 · 4 GB / 128 GB DA4128</strong> only. Already on Android 11? Skip this installer.</p>
+<p>Dusk Community, Rockchip video mode 2, optional 50 Hz, authenticated ADB and optional encrypted LAN. No Kodi installation, personal profiles or preapproved computers.</p>
+<p><strong>Installing wipes apps, accounts and settings.</strong> Keep a separate verified backup. The new images have passed simulated writes only. Start with the read-only check on a spare box.</p>
+<label><input type="checkbox"> 1. Flash the <strong>microSD</strong> image to a blank card. For USB use the <strong>USB</strong> image on a stick and the small <strong>starter</strong> image on a separate microSD. Use 256 GB for the main drive to allow for backup.</label>
+<label><input type="checkbox"> 2. With the box off, insert the media. Connect a USB keyboard, HDMI and normal power. Type <strong>CHECK</strong>. Nothing installs automatically.</label>
+<label><input type="checkbox"> 3. Only after a successful check and <a href="#full">recovery review</a>, boot again and type <strong>BACKUP</strong>. Verify the second backup before choosing <strong>INSTALL</strong>.</label>
+<label><input type="checkbox"> 4. After <strong>INSTALL VERIFIED</strong>, unplug power, remove all installer media and boot normally.</label>
+<p><a href="#full">Full guide and recovery</a> · <a href="#build">Build the images</a> · <a href="#test">Test results</a></p>
+<p>This source kit excludes stock firmware and Multitool. Integrated images require separate redistribution review.</p>
+</section>
+<section id="full">
+<h2>Installation and recovery · 0.2 hardware preview</h2>
+<h2>Check the hardware</h2>
+<p>This installer is for the original Android 9 layout on <strong>X88 PRO-B-RK3318-D4 V1.1</strong>, RK3318, SP6330, 4 GB RAM, DA4128 128 GB eMMC. The board revision and Wi-Fi chip must be checked physically. The case name is insufficient. A different board, memory, partition layout or loader can prevent startup. Do not edit out checks or use the installer for a working Android 11 installation.</p>
+<p>Test on a spare unit. You need a known working independent recovery path, a USB keyboard, reliable power and HDMI. No PC cable is used during installation. Never connect normal power and a power-carrying host USB cable together. Keep Ethernet and Wi-Fi disconnected until you have checked the system. This 2021 third-party firmware contains root, a November 2020 security patch and permissive SELinux. Avoid sensitive accounts.</p>
+<h2>Protect settings before upgrading</h2>
+<p>The new layout moves the system, display and data partitions. The original Android recovery runs its wipe routine after migration. Personal files and preferences are not automatically transferred. Export anything important through each app, copy it to a computer and open the files to verify them. Remove accounts using the Android UI before migration. Keep any passwords and proof of ownership available.</p>
+<p>For optional file transfer, install Python 3 and <a href="https://developer.android.com/tools/releases/platform-tools" rel="noreferrer">Android Platform Tools</a>. Connect one authorized USB device, run <code>python3 kit/setup_tv.py</code> and choose <strong>save</strong>. Windows users can substitute <code>py -3</code>. The tool saves a package list, selected preferences and optional shared folders outside this kit. Verify exports separately. It cannot migrate private app databases, DRM, passwords, Wi-Fi or plugin settings automatically. If you cannot afford to lose a setting and lack a tested export, stop.</p>
+<p><strong>Make an independent full backup first.</strong> Use a separate <a href="https://forum.armbian.com/topic/26978-csc-armbian-for-rk3318rk3328-tv-box-boards/" rel="noreferrer">RK3318 Multitool</a> card. Boot it from a powered-off box, choose Backup flash and select the DA4128 internal eMMC. Shut down after completion and copy the .gz from MULTITOOL/backups onto your computer. Check the two SHA-256 values match and test the gzip stream. Keep it separate. A backup of the eMMC user area excludes hardware boot areas and RPMB. Do not reuse the only backup card as installer media.</p>
+<h2>Choose one route</h2>
+<table>
+<tr><th>Route</th><th>Main installer and backup drive</th><th>Other media</th></tr>
+<tr><td>microSD, preferred</td><td>X88-Android11-microSD-0.2.img.xz</td><td>None</td></tr>
+<tr><td>USB stick</td><td>X88-Android11-USB-0.2.img.xz</td><td>X88-USB-Starter-microSD-0.2.img.xz on a blank microSD</td></tr>
+<tr><td>Direct USB, experimental</td><td>Same USB image</td><td>Only for a bootloader already able to boot USB storage</td></tr>
+</table>
+<p>Use a blank 256 GB main drive with 512-byte logical sectors for room to back up a full 128 GB eMMC. Smaller drives may run out of space. The starter needs at least 256 MB. A USB stick is different from a PC flashing cable. On stock boxes, USB storage detection and USB boot are uncertain. The <a href="https://forum.armbian.com/topic/26978-csc-armbian-for-rk3318rk3328-tv-box-boards/page/53/" rel="noreferrer">Multitool maintainer reported no direct RK3318 USB boot</a>. Use the starter if the normal Android home screen appears. If CHECK cannot see the stick, switch to the microSD route. Do not erase the internal loader to force USB boot.</p>
+<h2>Write and test</h2>
+<label><input type="checkbox"> 1. Compare the image&#x27;s SHA-256 with the supplied checksum list. Extract the .xz to .img with <a href="https://www.7-zip.org/" rel="noreferrer">7-Zip</a> or <code>xz -dk FILE.img.xz</code>. Allow 5 GB per main image. Write the .img with <a href="https://etcher.balena.io/" rel="noreferrer">Etcher</a> and let verification finish. This erases the selected removable drive. Do not copy the .img as a regular file. Decline OS prompts to format partitions.</label>
+<label><input type="checkbox"> 2. Disconnect the box from power, the PC and other storage. Insert the chosen media. Connect keyboard, HDMI and then normal power. For USB use the stick and keyboard in separate ports. Leave the reset button alone.</label>
+<label><input type="checkbox"> 3. At the X88 Community menu enter <strong>CHECK</strong>. It checks the eMMC, the original 21-partition layout, two loader fragments, both HDMI markers and the installer data. This check does not modify internal storage. After CHECK PASSED, disconnect power. If no menu appears, stop. Never type blind.</label>
+<label><input type="checkbox"> 4. A passing check does not prove boot compatibility. Only a tester with a spare matching unit and verified rollback should continue. Start again and enter <strong>BACKUP</strong>. Confirm the exact board when prompted. The last partition on the main installation medium expands. The script stores a compressed image of the internal user area and compares the decompressed hash against the entire original device. This can take hours. Keep power connected.</label>
+<label><input type="checkbox"> 5. After the backup passes, press Enter to stop if you want to copy the additional backup to your computer. After shutdown, copy the entire backups folder including the .cid and .sha files. Keep those files private. Reinsert the original media and use <strong>RESUME</strong>. This requires the same eMMC and unchanged contents. Do not boot Android between BACKUP and RESUME.</label>
+<label><input type="checkbox"> 6. <strong>INSTALL</strong> is destructive. It uses the target box&#x27;s own Android 9 HDMI data and the stock 60 Hz Android framebuffer. <strong>INSTALL50</strong> is an alternative only for a display already known to accept 1080p50 and a matching stored timing. The script checks stored timing, not live HDMI capabilities. If uncertain, choose INSTALL and adjust after boot. No universal HDMI mode is guaranteed.</label>
+<label><input type="checkbox"> 7. Wait for <strong>INSTALL VERIFIED</strong>. This confirms readback, not a successful Android boot. Disconnect power, remove all installer media and power on. Leave the automatic recovery erase and first boot uninterrupted. Select Dusk Community as Home if desired. Keep the installation drive as private recovery media.</label>
+<h2>After first boot</h2>
+<p>Check video, audio, remote, network, time and two cold starts before trusting the box. For a 50 Hz TV, select 1080p50 under Android display settings first. Then run <code>python3 kit/setup_tv.py</code> over authorized USB and select <strong>setup</strong> for optional framebuffer alignment, clock correction and encrypted LAN. Use <strong>check</strong> to see current values. Decline the launcher reinstall if already present. The image already removes selected factory installers, test apps, casting preloads, vendor updaters and cloud apps. The optional cleanup handles additional apps including Chrome, Search and Netflix and turns off animations.</p>
+<p>LAN management is off by default. Only approve your own computer after verifying the fingerprint. The optional timeout override allows every computer granted Always allow to stay trusted until revoked. Save the printed service name. After a reboot on Ethernet allow about one minute and use <code>python3 kit/connect.py</code>. Use <strong>lan-off</strong> over USB to turn it off. Never expose ADB to the internet. If a computer is lost, revoke debugging authorizations on the box.</p>
+<p>Use <strong>restore</strong> in the setup tool to copy shared files into a new folder and review settings one by one. Reinstall apps from trusted sources. Do not copy Android 9 userdata over Android 11. Keep the old backup.</p>
+<h2>Recovery</h2>
+<p>A STOP code means the installer could not complete. Codes 11–16 cover media, hardware or image checks. Codes 21–28 cover backup, timing or pre-write checks. These occur before Android installation. Codes 31 or 47–49 mean internal storage may be partially written. Do not try a normal boot in that case. If the drive is busy, wait. Never detach during writes.</p>
+<p>To return to the earlier state, boot the same installer media and type <strong>RECOVER</strong>. The tool checks the original device identifier and backup integrity. Confirm with <strong>RESTORE</strong> only if you intend to overwrite everything added since that backup. Wait for <strong>RESTORE VERIFIED</strong>, remove power and media and restart. A physical restore has not yet been validated. If the installer cannot boot, use the independent Multitool card and its Restore flash option with the original, same-device backup. Seek board-specific service if neither boots.</p>
+<p>To undo optional cleanup, use <strong>undo-clean</strong> before deleting temporary Android files. If you separately removed StressTest, run <code>adb -d shell cmd package install-existing --user 0 com.cghs.stresstest</code> first. Re-enable the optional Gallery receiver with <code>adb -d shell su 0 pm enable --user 0 com.android.gallery3d/.app.PackagesMonitor</code>. To return to the stock framebuffer run <code>adb -d shell su 0 setprop persist.vendor.framebuffer.main 1920x1080@60</code> and restart with a compatible display. Keep the existing Dusk package installed for signed updates. An in-place Dusk update preserves its preferences.</p>
+<p><a href="docs/legacy-0.1.html">Archived 0.1 long guide</a> for the older PC-based workflow only.</p>
+</section>
+<section id="test">
+<h2>Test record · 0.2 preview</h2>
+<p><strong>No physical boot from these newly assembled images has been tested.</strong> The original separate USB upgrade and repair steps succeeded on one reference board. No verified second box or television result exists.</p>
+<table>
+<tr><th>Check</th><th>Status</th></tr>
+<tr><td>Stock image and expanded recovery source match pinned hashes</td><td>Passed</td></tr>
+<tr><td>Clean system and product filesystem checks with e2fsck</td><td>Passed</td></tr>
+<tr><td>Embedded Dusk Community APK readback</td><td>Passed</td></tr>
+<tr><td>Three boot configurations, FAT16 chains, media offsets and full Android payload hashes</td><td>Passed on files</td></tr>
+<tr><td>Generated primary and secondary GPT CRCs and partition starts</td><td>Passed on files</td></tr>
+<tr><td>Installer write function with 60 Hz and 50 Hz selections</td><td>Passed on sparse files with simulated utilities</td></tr>
+<tr><td>Loader marker preserved and display bytes relocated</td><td>Passed in simulation</td></tr>
+<tr><td>Android 9 preflight against the original backup, changed layout and broken HDMI marker</td><td>Matched original and rejected both altered cases</td></tr>
+<tr><td>Real boot, keyboard input, backup volume expansion, full backup and restore</td><td>Pending</td></tr>
+<tr><td>Android recovery wipe, first boot, Dusk selection, sound, remote, HDMI hotplug, LAN, second reboot on the new image</td><td>Pending</td></tr>
+<tr><td>Direct USB and microSD starter with USB stick</td><td>Pending</td></tr>
+</table>
+<h2>Why display handling is separate</h2>
+<p>On the reference unit Android 11&#x27;s display partition contained a byte-for-byte match of a 1 MiB section of the previous Android 9 system partition. The hardware composer crashed in hwc_get_baseparameter_config. Restoring that unit&#x27;s original display partition allowed Android to boot. This is one documented failure mode. It cannot explain every X88 boot failure.</p>
+<p>In a separate test a 50 FPS live source on an HDMI monitor initially presented about 33 FPS. Both Android and HDMI reporting 1080p50 produced about 50 FPS. That result does not guarantee 50 Hz support on another TV. INSTALL50 checks the previous timing bytes and still requires the owner to know that the connected display accepts the mode. INSTALL preserves the box&#x27;s previous HDMI data with the stock Android framebuffer. Neither option reads live EDID.</p>
+<h2>Before a public release</h2>
+<p>Use a spare exact-match board with an independent verified recovery image. Start with CHECK on both media paths. Confirm backup expansion and cancellation before attempting installation. Check that the restored full image matches the original. Test a 60 Hz display, a 50 Hz TV and a different HDMI connection. Confirm no LAN service until opt-in and that a new computer cannot connect without authorization. Do not publish used card dumps, service names, serial numbers or credentials.</p>
+</section>
+<section id="build">
+<h2>Build from source</h2>
+<p>Build in an empty, disposable directory on a trusted machine. No device or physical drive should be attached for the build. Use Python 3.10+, Bash, e2fsprogs (debugfs and e2fsck), XZ Utils and enough free space for the expanded images and temporary sparse device tests. The builder refuses different input hashes. It does not download firmware, write removable media or read the owner&#x27;s backups.</p>
+<table>
+<tr><th>Source</th><th>SHA-256</th></tr>
+<tr><td><a href="https://chinagadgetsreviews.com/download-android-11-stock-firmware-for-x88-pro-10-tv-box.html" rel="noreferrer">Stock X88 D4 SP6330 image</a>, June 24 2021, 1.0.3, 2163960280 bytes</td><td>7bf7b947ac09f994290134f55839e067e407fa54fcbe8d6e8f0ee3064fd36153</td></tr>
+<tr><td><a href="https://forum.armbian.com/topic/26978-csc-armbian-for-rk3318rk3328-tv-box-boards/" rel="noreferrer">RK3318 Multitool by Paolo Sabatino</a>, compressed .xz</td><td>eebc3546ceb5c2ab0a98990c1f8e3578c4ff3d7e4067eb4f1376d8861230f3fd</td></tr>
+<tr><td>Expanded Multitool</td><td>dc0b4b5922276cb3d55981a394a483f9320ab5a2ca025a62f3fde08aa4aeab06</td></tr>
+</table>
+<p>These are reference hashes, not vendor authentication. The firmware is a separately supplied third-party binary. Confirm redistribution permission and applicable license or source obligations for all bundled components before releasing images. Keep keys, logs, used cards, firmware and device data out of Git.</p>
+<h2>Dusk Community</h2>
+<p>The kit includes the neutral Dusk Community APK. To build it yourself, use a development copy, a JDK, Android SDK Platform 35 and Build Tools 35, OpenSSL and zip. Put the tools on PATH and set ANDROID_JAR to the full path to android.jar. Run <code>bash kit/launcher/build.sh</code>. Keep the generated signing material in the builder&#x27;s private home directory and protect it for future app updates. Rebuilding with a different identity cannot update an existing installation in place.</p>
+<h2>Images</h2>
+<p>Run from the root of the source kit. Supply the two input paths for your own computer. The final step is optional. The sparse simulation needs a filesystem supporting files of at least 125069950976 bytes.</p>
+<pre>mkdir build</pre>
+<pre>cd build</pre>
+<pre>python3 ../src/payload.py /path/to/stock.img</pre>
+<pre>python3 ../src/pack.py /path/to/multitool-rk3318.xz</pre>
+<pre>python3 ../src/test_images.py</pre>
+<pre>xz -k -T4 -2 X88-*.img</pre>
+<pre>shasum -a 256 X88-*.img.xz &gt; SHA256SUMS</pre>
+<p>Check the output for filesystem errors before using it. On Linux use sha256sum if shasum is unavailable. Filesystem timestamps and APK signing can change output hashes. Never run the test on an untrusted or edited menu. It executes the locally generated write function with ordinary files in a temporary directory.</p>
+<h2>What the builder changes</h2>
+<p>The packer uses the vendor boot, recovery, bootloader-stage partitions and Android super image. It keeps the target&#x27;s early loader sectors in place. The generated GPT uses new identifiers and the supported capacity. The boot menu checks the original layout, both matching loader fragments and display markers. It copies the owner&#x27;s 1 MiB baseparameter from LBA 40960 to 1992704. The card contains no template from a user&#x27;s display.</p>
+<p>The system build enables key authentication and adds an eight-second startup delay for the opt-in LAN setting. It chooses Rockchip video mode 2, removes selected preload APKs and adds the Dusk Community app. Vendor files and Google services remain. No automatic LAN pairing or host key is provisioned. Directory metadata and some vendor scripts or compiled artifacts can remain after removal. This is not an audit of every third-party binary.</p>
+<p>The recovery environment uses the Multitool boot components with a custom init menu. A fourth partition holds the Android payload. The last physical partition is the expandable NTFS backup area. Its number is 1. The starter microSD uses a distinct disk ID and expects a matching USB payload. Installer media become private as soon as backup starts.</p>
+</section></main></html>
