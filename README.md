@@ -20,6 +20,12 @@ Unofficial **Android 9 to Android 11** firmware upgrade for the **X88 Pro 10 And
 
 Allow **256 GB** on the main drive for the full backup. The starter card only needs 256 MB. [Verify your download](SHA256SUMS) before flashing.
 
+## Dusk home screen
+
+![Original Dusk home screen on the X88 Pro 10 with a mountain sunset, two app shortcuts and remote controls](docs/dusk-home.png)
+
+*Original Dusk setup on the reference box. The download uses a different wallpaper and a Play Store shortcut. Kodi is installed separately.*
+
 ## Start with a read-only check
 
 1. Extract the chosen `.img.xz` and flash the `.img` with [Etcher](https://etcher.balena.io/). This erases the selected drive.
@@ -39,4 +45,4 @@ On the reference box, Android 11 froze at the boot logo when the Rockchip displa
 
 This unofficial firmware retains root access, permissive SELinux and a November 2020 security patch. Keep it on a trusted network and avoid sensitive accounts.
 
-[Report an issue](https://github.com/beBoss/X88-Pro-10-Android-11/issues/new/choose) · [Original firmware and Multitool credits](BUILD.md)
+[Original firmware and Multitool credits](BUILD.md)
