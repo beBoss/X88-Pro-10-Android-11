@@ -40,9 +40,13 @@ Allow **256 GB** on the main drive for the full backup. The starter card only ne
 
 *Original Dusk setup on the reference box. The download uses a different wallpaper and a Play Store shortcut. Kodi is installed separately.*
 
-## Start with a read-only check
+## Install from Mac or Windows
 
-1. Extract the chosen `.img.xz` and flash the `.img` with [Etcher](https://etcher.balena.io/). This erases the selected drive.
+**[Mac instructions](GUIDE.md#mac)** · **[Windows instructions](GUIDE.md#windows)** · [Back up first](GUIDE.md#protect-settings-before-upgrading)
+
+Use the computer to prepare the card. The installer runs on the TV box without a computer cable.
+
+1. Verify the [SHA-256 checksum](SHA256SUMS). Extract the chosen `.img.xz` and flash the `.img` with [Etcher](https://etcher.balena.io/). This erases the selected drive.
 2. With the box off, insert the media and connect a USB keyboard, HDMI and normal power. Leave PC USB disconnected.
 3. Type **CHECK**. If it passes, read the [backup and recovery steps](GUIDE.md#write-and-test) before going further.
 

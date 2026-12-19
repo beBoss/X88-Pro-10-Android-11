@@ -1,5 +1,9 @@
 # Installation and recovery · 0.2 hardware preview
 
+[Back up first](#protect-settings-before-upgrading) · [Mac](#mac) · [Windows](#windows) · [Start the box](#write-and-test) · [Recovery](#recovery)
+
+**This preview wipes the box.** The packaged installer and recovery have only been tested in simulation. Read the hardware and backup sections before preparing media.
+
 ## Check the hardware
 
 This installer is for the original Android 9 layout on **X88 PRO-B-RK3318-D4 V1.1**, RK3318, SP6330, 4 GB RAM, DA4128 128 GB eMMC. The board revision and Wi-Fi chip must be checked physically. The case name is insufficient. A different board, memory, partition layout or loader can prevent startup. Do not edit out checks or use the installer for a working Android 11 installation.
@@ -24,9 +28,50 @@ For optional file transfer, install Python 3 and [Android Platform Tools](https:
 
 Use a blank 256 GB main drive with 512-byte logical sectors for room to back up a full 128 GB eMMC. Smaller drives may run out of space. The starter needs at least 256 MB. A USB stick is different from a PC flashing cable. On stock boxes, USB storage detection and USB boot are uncertain. The [Multitool maintainer reported no direct RK3318 USB boot](https://forum.armbian.com/topic/26978-csc-armbian-for-rk3318rk3328-tv-box-boards/page/53/). Use the starter if the normal Android home screen appears. If CHECK cannot see the stick, switch to the microSD route. Do not erase the internal loader to force USB boot.
 
+## Prepare the installer
+
+Complete the [independent backup](#protect-settings-before-upgrading) first. Put the [microSD installer](https://github.com/beBoss/X88-Pro-10-Android-11/releases/download/v0.2.0-preview/X88-Android11-microSD-0.2.img.xz) in Downloads. Keep its original name and allow 5 GB free on the computer. The source code ZIP is optional and cannot be flashed.
+
+The commands below check the compressed download. Compare all 64 characters against the matching filename in [SHA256SUMS](SHA256SUMS). Uppercase and lowercase are equivalent. **If they differ, stop and download again.**
+
+### Mac
+
+First [check the hardware](#check-the-hardware), [back up the box](#protect-settings-before-upgrading) and [download the installer](#prepare-the-installer).
+
+1. Open **Terminal** with Command + Space. Paste this command and press Return.
+
+   ```sh
+   shasum -a 256 "$HOME/Downloads/X88-Android11-microSD-0.2.img.xz"
+   ```
+
+2. Compare the result with [SHA256SUMS](SHA256SUMS). If it differs, stop. If it matches, open the `.img.xz` in [Keka](https://www.keka.io/en/) to extract the `.img`. Leave the resulting image unopened.
+3. Download [balenaEtcher](https://etcher.balena.io/) for **Apple Silicon** (M-series) or **Intel**. Check Apple menu → About This Mac if unsure. Continue to [Flash the card](#flash-the-card).
+
+### Windows
+
+First [check the hardware](#check-the-hardware), [back up the box](#protect-settings-before-upgrading) and [download the installer](#prepare-the-installer).
+
+1. Open Downloads in File Explorer. Click the address bar, type `powershell` and press Enter. Run this [checksum command](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash).
+
+   ```powershell
+   (Get-FileHash -Algorithm SHA256 -LiteralPath '.\X88-Android11-microSD-0.2.img.xz').Hash
+   ```
+
+2. Compare the result with [SHA256SUMS](SHA256SUMS). If it differs, stop. If it matches, install [7-Zip](https://www.7-zip.org/). Right-click the `.img.xz` → **7-Zip → Extract Here**. On Windows 11, choose **Show more options** if needed. Leave the resulting `.img` unopened.
+3. Download [balenaEtcher for Windows](https://etcher.balena.io/) and continue below.
+
+### Flash the card
+
+1. Disconnect the backup card and other external drives. Insert the blank **256 GB microSD** into your computer’s card reader.
+2. Open Etcher → **Flash from file** → choose the extracted `.img` → **Select target**. Check the card name and capacity. **Flashing erases the entire selected drive.** Stop if you cannot identify it.
+3. Click **Flash!** and wait for validation to finish successfully. If macOS says the disk is unreadable, choose **Ignore**. If Windows offers to format it, choose **Cancel**. Never initialize or format the flashed card.
+4. Eject the card safely. If Etcher already ejected it, remove it from the reader.
+
+For the experimental [USB route](#choose-one-route), substitute each filename in the checksum command. Verify and flash the USB image to the stick and the starter image to its own microSD, one drive at a time.
+
 ## Write and test
 
-1. Compare the image's SHA-256 with the supplied checksum list. Extract the .xz to .img with [7-Zip](https://www.7-zip.org/) or `xz -dk FILE.img.xz`. Allow 5 GB per main image. Write the .img with [Etcher](https://etcher.balena.io/) and let verification finish. This erases the selected removable drive. Do not copy the .img as a regular file. Decline OS prompts to format partitions.
+1. Start with the box powered off and the verified installer ready. Keep the independent backup somewhere safe.
 2. Disconnect the box from power, the PC and other storage. Insert the chosen media. Connect keyboard, HDMI and then normal power. For USB use the stick and keyboard in separate ports. Leave the reset button alone.
 3. At the X88 Community menu enter **CHECK**. It checks the eMMC, the original 21-partition layout, two loader fragments, both HDMI markers and the installer data. This check does not modify internal storage. After CHECK PASSED, disconnect power. If no menu appears, stop. Never type blind.
 4. A passing check does not prove boot compatibility. Only a tester with a spare matching unit and verified rollback should continue. Start again and enter **BACKUP**. Confirm the exact board when prompted. The last partition on the main installation medium expands. The script stores a compressed image of the internal user area and compares the decompressed hash against the entire original device. This can take hours. Keep power connected.
@@ -35,6 +80,8 @@ Use a blank 256 GB main drive with 512-byte logical sectors for room to back up 
 7. Wait for **INSTALL VERIFIED**. This confirms readback, not a successful Android boot. Disconnect power, remove all installer media and power on. Leave the automatic recovery erase and first boot uninterrupted. Select Dusk Community as Home if desired. Keep the installation drive as private recovery media.
 
 ## After first boot
+
+The following computer tools are optional. Download **Source code (zip)** from the [same release](https://github.com/beBoss/X88-Pro-10-Android-11/releases/tag/v0.2.0-preview), extract it and open a terminal in the folder containing `kit`. Install Python 3 and put Android Platform Tools on your PATH. Run `adb version` to check. On Windows use `py -3 kit/setup_tv.py` and `py -3 kit/connect.py` for the Mac commands below.
 
 Check video, audio, remote, network, time and two cold starts before trusting the box. For a 50 Hz TV, select 1080p50 under Android display settings first. Then run `python3 kit/setup_tv.py` over authorized USB and select **setup** for optional framebuffer alignment, clock correction and encrypted LAN. Use **check** to see current values. Decline the launcher reinstall if already present. The image already removes selected factory installers, test apps, casting preloads, vendor updaters and cloud apps. The optional cleanup handles additional apps including Chrome, Search and Netflix and turns off animations.
 
