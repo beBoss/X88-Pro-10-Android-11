@@ -11,6 +11,15 @@ Unofficial **Android 9 to Android 11** firmware upgrade for the **X88 Pro 10 And
 > [!WARNING]
 > **Installing erases apps, accounts and settings.** The assembled images have passed simulated writes only. Real boot and recovery remain unverified. Use a spare matching box with an independent backup. Already running Android 11? Skip this installer.
 
+<details>
+<summary><strong>Check your motherboard · reference photo</strong></summary>
+
+Look for the white lettering beside the wireless module. This close-up shows the D4 board family. The final revision digit is unclear in the photo. Confirm **V1.1**, SP6330 and DA4128 on your own board before proceeding.
+
+![White X88 PRO-B-RK3318-D4-V1 marking on the blue board, dated 2020-05-09](docs/board-marking.jpg)
+
+</details>
+
 ## Firmware downloads
 
 | Route | What you need |
