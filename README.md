@@ -2,7 +2,10 @@
 
 # X88 Pro 10 TV Box | Android 11 Firmware
 
-Unofficial **Android 9 to Android 11** firmware upgrade for the **X88 Pro 10 Android TV box** (X88Pro10, X88 PRO10) with the **Rockchip RK3318** chipset. Based on the SP6330 Android 11 stock ROM **1.0.3** from 24 June 2021.
+Unofficial **Android 9 to Android 11** custom firmware for the **X88 Pro 10 Android TV box** (X88Pro10, X88 PRO10) with the **Rockchip RK3318** chipset. Based on the SP6330 Android 11 stock ROM **1.0.3** from 24 June 2021.
+
+- **Less bloatware.** We removed selected factory tests, installers, casting apps, cloud apps and vendor updaters. Google Play and Google services remain.
+- **A cleaner home screen.** The [Dusk launcher](#dusk-home-screen) puts your favorite apps and app controls within easy reach of the TV remote.
 
 **Supported hardware** · X88 PRO-B-RK3318-D4 V1.1 · SP6330 Wi-Fi · 4 GB RAM · 128 GB DA4128 eMMC. Check the printed board revision. Other X88 variants can share the same case.
 
